@@ -161,7 +161,7 @@ ul, ol { padding-left: 1.25rem; } li { margin: .25rem 0; }
   </div>
   <figure class="narrow">
     <div class="img"><img src="fig/F20_affogato_failure.png" alt="Affogato 장면 aIoU가 학습한 짝 11.09에서 처음 보는 짝 1.65로 떨어지고, 맞는 물체가 있는데도 기권하는 비율이 25%에서 61%로 오르는 막대그래프"></div>
-    <figcaption><b>그림 3.</b> (a) 장면 aIoU가 11.09에서 1.65로, 약 6.7배 떨어집니다(3시드, 막대 = 표준편차). (b) 맞는 물체가 있는 장면에서 “없다”고 하는 <b>거짓 기권</b>이 25%에서 61%로 늘어납니다. 우리 이전 모델 v3.1도 같은 경향(36% → 72%)입니다.</figcaption>
+    <figcaption><b>그림 3.</b> (a) Affogato의 장면 aIoU가 학습한 짝 11.09에서 처음 보는 짝(새 문장 238) 1.65로, 약 6.7배 떨어집니다. (b) 맞는 물체가 있는 장면에서 “없다”고 하는 <b>거짓 기권</b>이 25%에서 61%로 늘어납니다. 우리 이전 모델 v3.1도 같은 경향(36% → 72%)입니다. 막대 = 3시드 평균, 오차 막대 = 표준편차, 점 = 시드.</figcaption>
   </figure>
   <div class="col">
   <p>실제 장면에서 보면 실패가 어떤 모양인지 드러납니다. 아래 그림의 v3.1과 Affogato 열을 보세요.</p>
@@ -331,8 +331,8 @@ LASO-Multi 의도판, unseen 설정(처음 보는 15짝 제외), 8,000 step, 배
   <h3><span class="n">7.1</span>다물체 + 의도 문장 (주 결과)</h3>
   </div>
   <figure class="narrow">
-    <div class="img"><img src="fig/F23_main_result.png" alt="처음 보는 짝 장면 aIoU 막대그래프. Affogato 1.65, v3.1 1.61, 우리 모델(Qwen3-8B few-shot 라벨) 2.75"></div>
-    <figcaption><b>그림 9.</b> 처음 보는 15짝, 새 문장 238개, 3시드(점). 우리 모델(Qwen3-8B few-shot 라벨)이 Affogato와 v3.1을 모두 정식 판정 기준으로 넘습니다.</figcaption>
+    <div class="img"><img src="fig/F23_main_result.png" alt="처음 보는 짝 장면 aIoU 막대그래프(Affogato 1.65, v3.1 1.61, 우리 모델 2.75)와 거짓 기권 막대그래프(61.5%, 71.6%, 70.1%)"></div>
+    <figcaption><b>그림 9.</b> 처음 보는 15짝, 새 문장 238개, 3시드(점). (a) 장면 aIoU: 우리 모델(Qwen3-8B few-shot 라벨)이 Affogato와 v3.1을 모두 정식 판정 기준으로 넘습니다. (b) 거짓 기권: 우리 모델은 v3.1의 Stage A를 그대로 써서 고치지 못했습니다(70.1%, Affogato 61.5%).</figcaption>
   </figure>
   <div class="col">
   <div class="tbl"><table>
