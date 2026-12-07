@@ -1,0 +1,28 @@
+# 데이터·캐시·런 출력 (저장소에 넣지 않음)
+data/
+pretrained/
+runs*/
+cache/
+textcache*/
+*.npy
+*.npz
+*.pkl
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.tgz
+*.zip
+# 벤더 코드: scripts/fetch_partfield.sh 로 받는다 (NVIDIA License)
+src/partfield/
+# 그림 렌더 중간물
+report/_render*/
+# 파이썬·환경
+__pycache__/
+*.pyc
+.venv/
+.pylib/
+.env
+.env.*
+# 압축 해제한 평가 CSV (원본은 *.csv.gz 로 커밋)
+analysis/**/eval/*.csv

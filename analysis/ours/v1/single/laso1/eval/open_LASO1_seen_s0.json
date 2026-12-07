@@ -1,0 +1,38 @@
+{
+ "ckpt": "/home/super/capstone/\uc544\ud3ec\ub358\uc2a4/runs_laso1/LASO1_seen_s0/ckpt/best.pt",
+ "label": "llm:map_open.json",
+ "setting": "seen",
+ "all": {
+  "n": 2416.0,
+  "aIoU_ours": 20.14921821198931,
+  "AUC_ours": 83.42910698429453,
+  "SIM_ours": 0.58659827709198,
+  "MAE_ours": 0.10577660799026489,
+  "IoU_official": 20.14921821198931,
+  "AUC_official": 83.42910698429453,
+  "SIM_official": 0.58659827709198,
+  "MAE_official": 0.10577660799026489
+ },
+ "heldout": {
+  "n": 766.0,
+  "aIoU_ours": 18.427272614325414,
+  "AUC_ours": 80.219493500998,
+  "SIM_ours": 0.5991570949554443,
+  "MAE_ours": 0.11387510597705841,
+  "IoU_official": 18.427272614325414,
+  "AUC_official": 80.219493500998,
+  "SIM_official": 0.5991570949554443,
+  "MAE_official": 0.11387510597705841
+ },
+ "seen_pairs": {
+  "n": 1650.0,
+  "aIoU_ours": 20.948618410662373,
+  "AUC_ours": 84.91914572866128,
+  "SIM_ours": 0.5807679295539856,
+  "MAE_ours": 0.10201695561408997,
+  "IoU_official": 20.948618410662373,
+  "AUC_official": 84.91914572866128,
+  "SIM_official": 0.5807679295539856,
+  "MAE_official": 0.10201695561408997
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "ckpt": "/home/super/capstone/\uc544\ud3ec\ub358\uc2a4/runs_laso1/LASO1_seen_s0/ckpt/best.pt",
+ "label": "model:",
+ "setting": "seen",
+ "all": {
+  "n": 2416.0,
+  "aIoU_ours": 20.04971093620053,
+  "AUC_ours": 83.0464480217837,
+  "SIM_ours": 0.583307147026062,
+  "MAE_ours": 0.10727586597204208,
+  "IoU_official": 20.04971093620053,
+  "AUC_official": 83.0464480217837,
+  "SIM_official": 0.583307147026062,
+  "MAE_official": 0.10727586597204208
+ },
+ "heldout": {
+  "n": 766.0,
+  "aIoU_ours": 19.14897485909027,
+  "AUC_ours": 81.25017129158145,
+  "SIM_ours": 0.6051656603813171,
+  "MAE_ours": 0.11588483303785324,
+  "IoU_official": 19.14897485909027,
+  "AUC_official": 81.25017129158145,
+  "SIM_official": 0.6051656603813171,
+  "MAE_official": 0.11588483303785324
+ },
+ "seen_pairs": {
+  "n": 1650.0,
+  "aIoU_ours": 20.46787083624081,
+  "AUC_ours": 83.88035588562306,
+  "SIM_ours": 0.573159396648407,
+  "MAE_ours": 0.1032792255282402,
+  "IoU_official": 20.46787083624081,
+  "AUC_official": 83.88035588562306,
+  "SIM_official": 0.573159396648407,
+  "MAE_official": 0.1032792255282402
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "acc_pair_macro": {
+  "held15_sub": {
+   "n": 238,
+   "pairs": 15,
+   "open": 79.1
+  },
+  "known8_sub": {
+   "n": 131,
+   "pairs": 8,
+   "open": 67.4
+  },
+  "new7_sub": {
+   "n": 107,
+   "pairs": 7,
+   "open": 92.5
+  },
+  "held15_all": {
+   "n": 300,
+   "pairs": 15,
+   "open": 77.0
+  },
+  "known8_all": {
+   "n": 160,
+   "pairs": 8,
+   "open": 65.6
+  },
+  "new7_all": {
+   "n": 140,
+   "pairs": 7,
+   "open": 90.0
+  },
+  "seen_pairs": {
+   "n": 192,
+   "pairs": 42,
+   "open": 85.6
+  },
+  "val_old_test": {
+   "n": 254,
+   "pairs": 57,
+   "open": 82.0
+  }
+ },
+ "per_heldout_pair_all": {
+  "chair|support": {
+   "n": 20,
+   "open": 17,
+   "open_err": {
+    "sit": 1,
+    "contain": 2
+   }
+  },
+  "display|display": {
+   "n": 20,
+   "open": 20,
+   "open_err": {}
+  },
+  "keyboard|press": {
+   "n": 20,
+   "open": 19,
+   "open_err": {
+    "grasp": 1
+   }
+  },
+  "microwave|contain": {
+   "n": 20,
+   "open": 19,
+   "open_err": {
+    "support": 1
+   }
+  },
+  "microwave|open": {
+   "n": 20,
+   "open": 18,
+   "open_err": {
+    "pull": 1,
+    "grasp": 1
+   }
+  },
+  "mug|grasp": {
+   "n": 20,
+   "open": 16,
+   "open_err": {
+    "lift": 1,
+    "contain": 2,
+    "wrap_grasp": 1
+   }
+  },
+  "mug|pour": {
+   "n": 20,
+   "open": 19,
+   "open_err": {
+    "contain": 1
+   }
+  },
+  "scissors|cut": {
+   "n": 20,
+   "open": 20,
+   "open_err": {}
+  },
+  "scissors|grasp": {
+   "n": 20,
+   "open": 12,
+   "open_err": {
+    "cut": 8
+   }
+  },
+  "scissors|stab": {
+   "n": 20,
+   "open": 18,
+   "open_err": {
+    "open": 1,
+    "cut": 1
+   }
+  },
+  "table|move": {
+   "n": 20,
+   "open": 6,
+   "open_err": {
+    "grasp": 6,
+    "support": 1,
+    "lift": 4,
+    "push": 2,
+    "pull": 1
+   }
+  },
+  "trashcan|open": {
+   "n": 20,
+   "open": 15,
+   "open_err": {
+    "press": 1,
+    "support": 1,
+    "grasp": 2,
+    "pull": 1
+   }
+  },
+  "trashcan|pour": {
+   "n": 20,
+   "open": 17,
+   "open_err": {
+    "grasp": 1,
+    "open": 1,
+    "lift": 1
+   }
+  },
+  "vase|contain": {
+   "n": 20,
+   "open": 11,
+   "open_err": {
+    "support": 6,
+    "display": 1,
+    "pour": 1,
+    "open": 1
+   }
+  },
+  "vase|wrap_grasp": {
+   "n": 20,
+   "open": 4,
+   "open_err": {
+    "grasp": 12,
+    "lift": 2,
+    "support": 2
+   }
+  }
+ }
+}

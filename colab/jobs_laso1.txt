@@ -1,0 +1,7 @@
+# Ours v1 LASO 공식 단일 물체판(FAIR_PLAN.md): v1 F와 같은 인자 + --single 1 --qset laso. s0 두 개 먼저.
+LASO1_seen_s0 train --arch aff --setting seen --seed 0 --workers 3 --single 1 --qset laso
+LASO1_unseen_s0 train --arch aff --setting unseen --seed 0 --workers 3 --single 1 --qset laso
+LASO1_seen_s1 train --arch aff --setting seen --seed 1 --workers 3 --single 1 --qset laso
+LASO1_unseen_s1 train --arch aff --setting unseen --seed 1 --workers 3 --single 1 --qset laso
+LASO1_seen_s2 train --arch aff --setting seen --seed 2 --workers 3 --single 1 --qset laso
+LASO1_unseen_s2 train --arch aff --setting unseen --seed 2 --workers 3 --single 1 --qset laso

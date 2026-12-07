@@ -1,0 +1,7 @@
+# Ours v1(F): v3.1 Stage A + 분해 부위 헤드(arch aff), 3시드 x seen/unseen
+F_unseen_s0 --arch aff --setting unseen --seed 0 --workers 3
+F_seen_s0 --arch aff --setting seen --seed 0 --workers 3
+F_unseen_s1 --arch aff --setting unseen --seed 1 --workers 3
+F_seen_s1 --arch aff --setting seen --seed 1 --workers 3
+F_unseen_s2 --arch aff --setting unseen --seed 2 --workers 3
+F_seen_s2 --arch aff --setting seen --seed 2 --workers 3

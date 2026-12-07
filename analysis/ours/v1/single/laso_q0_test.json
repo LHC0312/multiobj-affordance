@@ -1,0 +1,408 @@
+[
+{
+"cls": "bag",
+"aff": "contain",
+"q": "if you package things into the bag, at which points in this bag would you put?",
+"n": 8,
+"heldout": false
+},
+{
+"cls": "bag",
+"aff": "grasp",
+"q": "if you want to grab the bag, at which points will your palm position be ?",
+"n": 6,
+"heldout": false
+},
+{
+"cls": "bag",
+"aff": "lift",
+"q": "if you want to lift the bag, at which point is your finger most likely to carry the bag ?",
+"n": 5,
+"heldout": false
+},
+{
+"cls": "bag",
+"aff": "open",
+"q": "if you want to open the bag, from which points of the package would you open it ?",
+"n": 6,
+"heldout": false
+},
+{
+"cls": "bed",
+"aff": "lay",
+"q": "if you were to lie on this bed, which points would you lie on the bed ?",
+"n": 12,
+"heldout": false
+},
+{
+"cls": "bed",
+"aff": "sit",
+"q": "if you were to sit on this bed, at which points on the bed would you sit ?",
+"n": 12,
+"heldout": false
+},
+{
+"cls": "bed",
+"aff": "support",
+"q": "if you put something on this bed, at which points on the bed would you put it ?",
+"n": 12,
+"heldout": false
+},
+{
+"cls": "bottle",
+"aff": "contain",
+"q": "if you pour water into the bottle ,which points will the water first touch when it falls into the bottle?",
+"n": 26,
+"heldout": false
+},
+{
+"cls": "bottle",
+"aff": "grasp",
+"q": "if you grab the bottle ,at which points on the bottle handle will your palm touch ?",
+"n": 21,
+"heldout": false
+},
+{
+"cls": "bottle",
+"aff": "open",
+"q": "if you want to open this bottle ,from which points on the cap would you open it ?",
+"n": 25,
+"heldout": false
+},
+{
+"cls": "bottle",
+"aff": "pour",
+"q": "suppose there is water in the bottle ,and you want to pour the water out of the bottle. from which points on the bottle will the water flow out?",
+"n": 24,
+"heldout": false
+},
+{
+"cls": "bottle",
+"aff": "wrap_grasp",
+"q": "if you wrap-grasp the bottle ,at which points on the bottle wall will your palm touch ?",
+"n": 26,
+"heldout": false
+},
+{
+"cls": "bowl",
+"aff": "contain",
+"q": "if you want to put something in the bowl ,at which points in the bowl would you put it ?",
+"n": 12,
+"heldout": false
+},
+{
+"cls": "bowl",
+"aff": "pour",
+"q": "suppose there is water in the bowl ,and you want to pour the water out of the bowl ,from which point will the water flow out?",
+"n": 12,
+"heldout": false
+},
+{
+"cls": "bowl",
+"aff": "wrap_grasp",
+"q": "if you wrap-grasp the bowl ,at which points on the bowl wall will your palm touch ?",
+"n": 12,
+"heldout": false
+},
+{
+"cls": "chair",
+"aff": "move",
+"q": "if you want to move this chair ,at which points on the chair will you exert force ?",
+"n": 289,
+"heldout": false
+},
+{
+"cls": "chair",
+"aff": "sit",
+"q": "if you were sitting on this chair ,on which points would you sit ?",
+"n": 284,
+"heldout": false
+},
+{
+"cls": "chair",
+"aff": "support",
+"q": "if you want to put something on the chair ,at which points on the chair would you put it ?",
+"n": 285,
+"heldout": true
+},
+{
+"cls": "clock",
+"aff": "display",
+"q": "if you want to look at the time ,which points on this clock would you look at ?",
+"n": 34,
+"heldout": false
+},
+{
+"cls": "dishwasher",
+"aff": "contain",
+"q": "if you want to load things in the dishwasher, at which points in the dishwasher would you put the things?",
+"n": 10,
+"heldout": false
+},
+{
+"cls": "dishwasher",
+"aff": "open",
+"q": "if you want to open this dishwasher, from which points on the dishwasher door would you open it?",
+"n": 10,
+"heldout": false
+},
+{
+"cls": "display",
+"aff": "display",
+"q": "if you look on the screen ,which points on the screen will you look at ?",
+"n": 58,
+"heldout": true
+},
+{
+"cls": "door",
+"aff": "open",
+"q": "if you were to open the door ,from which points on the door would you open it ?",
+"n": 12,
+"heldout": false
+},
+{
+"cls": "door",
+"aff": "pull",
+"q": "if you want to pull the door ,which points on the door will you pull with your finger ?",
+"n": 10,
+"heldout": false
+},
+{
+"cls": "door",
+"aff": "push",
+"q": "if you want to push the door ,at which points on the door will your palm touch ?",
+"n": 13,
+"heldout": false
+},
+{
+"cls": "earphone",
+"aff": "grasp",
+"q": "if you want to grab this earphone, where will your palm position be?",
+"n": 14,
+"heldout": false
+},
+{
+"cls": "earphone",
+"aff": "listen",
+"q": "if you want to listen to music with headphones, which points on the headphones will point to your ears?",
+"n": 14,
+"heldout": false
+},
+{
+"cls": "faucet",
+"aff": "grasp",
+"q": "if you want to grab this faucet ,which points on the faucet will your palm touch ?",
+"n": 40,
+"heldout": false
+},
+{
+"cls": "faucet",
+"aff": "open",
+"q": "if you want to boil water, at which points on the tap would you open the water valve?",
+"n": 40,
+"heldout": false
+},
+{
+"cls": "hat",
+"aff": "grasp",
+"q": "if you want to grab this hat ,which points on the hat will your palm touch ?",
+"n": 12,
+"heldout": false
+},
+{
+"cls": "hat",
+"aff": "wear",
+"q": "if you want to wear this hat, which points on the hat will make contact with your head?",
+"n": 14,
+"heldout": false
+},
+{
+"cls": "keyboard",
+"aff": "press",
+"q": "if you want to press keys on the keyboard ,which points on the keyboard would you press ?",
+"n": 10,
+"heldout": true
+},
+{
+"cls": "knife",
+"aff": "cut",
+"q": "if you want to cut something with this knife ,which points on the blade will come into contact with",
+"n": 19,
+"heldout": false
+},
+{
+"cls": "knife",
+"aff": "grasp",
+"q": "if you want to grab this knife ,at which points on the handle will your palm touch ?",
+"n": 20,
+"heldout": false
+},
+{
+"cls": "knife",
+"aff": "stab",
+"q": "if you use this knife to poke an object ,which points on the blade will come into contact with the object",
+"n": 20,
+"heldout": false
+},
+{
+"cls": "laptop",
+"aff": "display",
+"q": "if you look on the computer screen ,which points on the screen will you look at ?",
+"n": 28,
+"heldout": false
+},
+{
+"cls": "laptop",
+"aff": "press",
+"q": "press if you want to press keys on a computer keyboard, which points on the keyboard would you press?",
+"n": 27,
+"heldout": false
+},
+{
+"cls": "microwave",
+"aff": "contain",
+"q": "if you put something in the microwave, at which points in the microwave would you put the object?",
+"n": 11,
+"heldout": true
+},
+{
+"cls": "microwave",
+"aff": "open",
+"q": "if you want to open the microwave ,from which points on the microwave door would you open it ?",
+"n": 12,
+"heldout": true
+},
+{
+"cls": "mug",
+"aff": "contain",
+"q": "if you pour water into the mug, which points will the water first touch when it falls into the mug?",
+"n": 11,
+"heldout": false
+},
+{
+"cls": "mug",
+"aff": "grasp",
+"q": "if you grab this mug ,which points on the mug handle will your palm touch ?",
+"n": 11,
+"heldout": true
+},
+{
+"cls": "mug",
+"aff": "pour",
+"q": "pour suppose there is water in the mug, and you want to pour the water out of the mug. from which points on the mug will the water flow?",
+"n": 11,
+"heldout": true
+},
+{
+"cls": "mug",
+"aff": "wrap_grasp",
+"q": "if you pour water into the mug, which points will the water first touch when it falls into the mug ? from which points on the mug will the water flow?",
+"n": 12,
+"heldout": false
+},
+{
+"cls": "refrigerator",
+"aff": "contain",
+"q": "if you put things in the refrigerator ,at which points in the refrigerator would you put ?",
+"n": 12,
+"heldout": false
+},
+{
+"cls": "refrigerator",
+"aff": "open",
+"q": "if you want to open the refrigerator, from which points on the refrigerator door would you open it?",
+"n": 11,
+"heldout": false
+},
+{
+"cls": "scissors",
+"aff": "cut",
+"q": "if you want to use scissors to cut something, which points on the scissors blade will contact the object?",
+"n": 3,
+"heldout": true
+},
+{
+"cls": "scissors",
+"aff": "grasp",
+"q": "if you want to grab this scissors ,which points on the handle of the scissors will your palm touch ?",
+"n": 4,
+"heldout": true
+},
+{
+"cls": "scissors",
+"aff": "stab",
+"q": "if you poke an object with this pair of scissors, which points on the blade will come into contact with the object?",
+"n": 4,
+"heldout": true
+},
+{
+"cls": "storagefurniture",
+"aff": "contain",
+"q": "if you want to put something in the cabinet, at which points in the cabinet would you put it ?if you",
+"n": 103,
+"heldout": false
+},
+{
+"cls": "storagefurniture",
+"aff": "open",
+"q": "if you want to open this cabinet, from which points on the cabinet door would you open it?",
+"n": 80,
+"heldout": false
+},
+{
+"cls": "table",
+"aff": "move",
+"q": "if you want to move this table, at which points on this table will you exert your strength?",
+"n": 214,
+"heldout": true
+},
+{
+"cls": "table",
+"aff": "support",
+"q": "if you want to put something on the table ,at which points on the table would you put the object ?",
+"n": 217,
+"heldout": false
+},
+{
+"cls": "trashcan",
+"aff": "contain",
+"q": "if you put trash in the trash can ,which points will the trash drop first touch ?",
+"n": 20,
+"heldout": false
+},
+{
+"cls": "trashcan",
+"aff": "open",
+"q": "if you want to open the lid of this trash can ,from which points on the trash can you open it ?",
+"n": 12,
+"heldout": true
+},
+{
+"cls": "trashcan",
+"aff": "pour",
+"q": "if you want to dump out the trash in the trash can ,at which points on the trash can will the trash",
+"n": 19,
+"heldout": true
+},
+{
+"cls": "vase",
+"aff": "contain",
+"q": "if you pour water into the vase ,which points will the water first touch when it falls into the vase ?",
+"n": 54,
+"heldout": true
+},
+{
+"cls": "vase",
+"aff": "pour",
+"q": "suppose there is water in the vase ,and you want to pour the water out of the vase, from which point will the water will flow out? ",
+"n": 55,
+"heldout": false
+},
+{
+"cls": "vase",
+"aff": "wrap_grasp",
+"q": "if you wrap -grasp this vase with your hands ,which points on the vase will your palm touch ?",
+"n": 58,
+"heldout": true
+}
+]

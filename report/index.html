@@ -1,0 +1,383 @@
+<title>Ours v1 구조 해설</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: report — one reading column (~70ch) with wider figure panels; section numbers are the real report order.
+   Colors follow the figures: geometry/part = blue, sentence = orange, object selection = purple, ours/ok = green, failure = red. */
+:root {
+  --bg: #f7f8fa; --surface: #ffffff; --ink: #1c2230; --muted: #5a6273; --rule: #dde1e8;
+  --geo: #3f6c9c; --txt: #b8761b; --sel: #7c4f93; --ok: #2b7a4b; --bad: #b0392b;
+  --geo-soft: #e8eff7; --txt-soft: #fbf1e1; --sel-soft: #f2ecf6; --ok-soft: #e5f2ea; --bad-soft: #f8e7e4;
+  --fig-bg: #ffffff;
+  --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151b; --surface: #1a1f27; --ink: #e6e9ef; --muted: #a2aab8; --rule: #2d3440;
+  --geo: #7fa8d6; --txt: #e6a955; --sel: #b48fcb; --ok: #6cc28f; --bad: #e07b6e;
+  --geo-soft: #1d2836; --txt-soft: #2c2417; --sel-soft: #261f2d; --ok-soft: #17291f; --bad-soft: #2e1c1a;
+  --fig-bg: #f4f5f7; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12151b; --surface: #1a1f27; --ink: #e6e9ef; --muted: #a2aab8; --rule: #2d3440;
+  --geo: #7fa8d6; --txt: #e6a955; --sel: #b48fcb; --ok: #6cc28f; --bad: #e07b6e;
+  --geo-soft: #1d2836; --txt-soft: #2c2417; --sel-soft: #261f2d; --ok-soft: #17291f; --bad-soft: #2e1c1a;
+  --fig-bg: #f4f5f7; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 4rem; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+.col { max-width: 740px; }
+header.top { padding-block: 2.5rem 1.2rem; border-bottom: 1px solid var(--rule); margin-bottom: .5rem; }
+.kicker { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+h1 { font-size: clamp(1.7rem, 3.6vw, 2.35rem); line-height: 1.28; margin: .4rem 0 .9rem; text-wrap: balance; font-weight: 700; }
+h2 { font-size: 1.5rem; line-height: 1.35; margin: 3.4rem 0 .5rem; text-wrap: balance; padding-top: 1.2rem; border-top: 2px solid var(--ink); }
+h2 .n { font-family: var(--f-mono); font-size: 1rem; color: var(--muted); font-weight: 500; margin-right: .6rem; }
+h3 { font-size: 1.1rem; margin: 2.1rem 0 .3rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+h3 .n { font-family: var(--f-mono); font-size: .9rem; color: var(--muted); font-weight: 500; }
+p { margin: .6rem 0; }
+.abstract { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.2rem; font-size: .98rem; }
+.abstract b.h { display: block; font-size: .8rem; letter-spacing: .05em; color: var(--muted); margin-bottom: .2rem; }
+.muted { color: var(--muted); }
+code, .m { font-family: var(--f-mono); font-size: .88em; }
+.eq { font-family: var(--f-mono); font-size: .93rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px;
+  padding: .7rem 1rem; margin: .8rem 0; overflow-x: auto; white-space: pre; line-height: 1.65; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .03em; padding: .1rem .55rem; border-radius: 999px; vertical-align: middle; line-height: 1.6; }
+.t-geo { background: var(--geo-soft); color: var(--geo); } .t-txt { background: var(--txt-soft); color: var(--txt); }
+.t-sel { background: var(--sel-soft); color: var(--sel); } .t-ok { background: var(--ok-soft); color: var(--ok); }
+.t-bad { background: var(--bad-soft); color: var(--bad); } .t-frz { background: var(--rule); color: var(--muted); }
+figure { margin: 1.4rem 0 1.8rem; }
+figure .img { background: var(--fig-bg); border: 1px solid var(--rule); border-radius: 10px; padding: .6rem; overflow-x: auto; }
+figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+figure.narrow .img { max-width: 900px; }
+figcaption { font-size: .88rem; color: var(--muted); margin-top: .5rem; max-width: 780px; }
+figcaption b { color: var(--ink); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 1.1rem 0; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: .85rem 1rem; min-width: 0; }
+.card .lab { font-size: .78rem; color: var(--muted); }
+.card .big { font-family: var(--f-mono); font-size: 1.45rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.card .sub { font-size: .84rem; color: var(--muted); }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 1rem 0 .4rem; font-size: .86rem; }
+.flow a { background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: .2rem .75rem; color: var(--ink); text-decoration: none; }
+.flow a:hover, .flow a:focus-visible { border-color: var(--geo); color: var(--geo); outline: none; }
+.flow span { color: var(--muted); }
+.tbl { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; font-size: .82rem; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-family: var(--f-mono); white-space: nowrap; }
+tr.ours td { background: var(--ok-soft); }
+.note { border-left: 3px solid var(--txt); background: var(--txt-soft); padding: .6rem .9rem; border-radius: 0 8px 8px 0; margin: 1rem 0; font-size: .95rem; }
+.note.bad { border-color: var(--bad); background: var(--bad-soft); }
+.note.ok { border-color: var(--ok); background: var(--ok-soft); }
+.note b.h { display: block; margin-bottom: .15rem; }
+.src { font-size: .78rem; color: var(--muted); font-family: var(--f-mono); }
+ul, ol { padding-left: 1.25rem; } li { margin: .25rem 0; }
+.def { display: grid; grid-template-columns: 7.5rem 1fr; gap: .3rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: .8rem 1rem; margin: 1rem 0; font-size: .95rem; }
+.def dt { font-weight: 600; color: var(--muted); }
+.def dd { margin: 0; }
+@media (max-width: 560px) { body { font-size: 15px; } .eq { font-size: .8rem; } .def { grid-template-columns: 1fr; } }
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">3DV · Multi-object 3D Affordance Grounding · Ours v1 · 2026-12-07</div>
+  <h1>여러 물체 장면에서 처음 보는 조합의 사용 부위 찾기: Affogato의 한계 분석과 해결 구조</h1>
+  <div class="abstract col">
+    <b class="h">요약</b>
+    여러 물체가 놓인 3D 장면에서 물체 이름 없는 의도 문장을 받아 대상 물체의 사용 부위를 찾는 과제를 다룹니다. 최신 방법 Affogato(Espresso-3D)는 학습에서 본 (물체, 동작) 짝에서는 장면 aIoU 11.09를 내지만, 처음 보는 짝에서는 1.65로 떨어지고 맞는 물체가 있는데도 61% 기권합니다. 손실을 단계별로 나누고 개입 실험을 해 보니, <b>문장을 디코더 중간에 섞는 구조가 학습 문장의 모양에 기대는 지름길</b>을 만들고 있었습니다. 그래서 <b>부위 표현은 문장 없이 만들고, 문장은 LLM이 고른 동작 라벨 하나로만 넣고, 동작별 판별기를 모든 물체가 공유</b>하는 구조를 만들었습니다. 처음 보는 짝에서 장면 aIoU 2.75로 Affogato 대비 +1.10(정식 판정 이득)이고, 단일 물체 LASO에서도 성능을 유지합니다.
+  </div>
+  <div class="cards">
+    <div class="card"><div class="lab">처음 보는 짝 · 장면 aIoU (3시드)</div><div class="big">2.75</div><div class="sub">Affogato 1.65 · v3.1 1.61 → 둘 다 정식 <b>이득</b></div></div>
+    <div class="card"><div class="lab">정답 물체를 줬을 때 부위 aIoU</div><div class="big">+2.80</div><div class="sub">v3.1 대비, 95% 구간 [2.25, 3.36]</div></div>
+    <div class="card"><div class="lab">LASO 단일 물체 공식 IoU (seen / unseen)</div><div class="big">20.15 / 18.47</div><div class="sub">Espresso-3D 논문값 20.4 / 18.7 (사전학습 없음)</div></div>
+  </div>
+  <nav class="flow" aria-label="보고서 흐름">
+    <a href="#s1">1 문제 정의</a><span>→</span><a href="#s2">2 기존 방법 Affogato</a><span>→</span><a href="#s3">3 잘 안 된다</a><span>→</span>
+    <a href="#s4">4 왜 안 되나</a><span>→</span><a href="#s5">5 해결 방안</a><span>→</span><a href="#s6">6 구조 해설</a><span>→</span>
+    <a href="#s7">7 결과</a><span>→</span><a href="#s8">8 한계와 다음 단계</a>
+  </nav>
+</header>
+
+<!-- ============================================================ 1 -->
+<section id="s1">
+  <div class="col">
+  <h2><span class="n">1</span>문제 정의</h2>
+  <p>로봇이나 보조 시스템이 “뜨거운 커피를 옮기려면 어디를 잡지?”라는 말을 들었다고 합시다. 장면에는 여러 물체가 있고, 말에는 물체 이름이 없습니다. 시스템은 <b>어느 물체인지</b>, 그 물체의 <b>어느 부위인지</b>, 그리고 맞는 물체가 없으면 <b>없다고</b> 답해야 합니다.</p>
+  <dl class="def">
+    <dt>입력</dt><dd>장면 점구름(물체 2–4개, 물체마다 점 2,048개, 좌표만; 점마다 물체 번호가 주어짐) + 의도 문장 q (물체 이름 없음)</dd>
+    <dt>출력</dt><dd>장면 모든 점의 확률 ŷ(x). 정답은 대상 물체의 그 동작용 부위. 맞는 물체가 없으면 기권(최대 확률 &lt; 0.5)</dd>
+    <dt>동작(affordance)</dt><dd>LASO의 18종: contain, cut, display, grasp, lay, lift, listen, move, open, pour, press, pull, push, sit, stab, support, wear, wrap_grasp</dd>
+    <dt>데이터</dt><dd>LASO-Multi 의도판 v2: LASO 사람 정답을 CompassAD 절차로 다물체 장면에 배치. 시험 4,920장면, 음성 20%</dd>
+  </dl>
+  </div>
+  <figure>
+    <div class="img"><img src="fig/F19_task_examples.png" alt="실제 시험 장면 세 개. 머그 손잡이를 찾는 양성 장면, 같은 문장인데 머그가 없어 기권해야 하는 음성 장면, 처음 보는 범주 전자레인지의 문을 찾는 양성 장면"></div>
+    <figcaption><b>그림 1. 실제 시험 장면.</b> 물체마다 한 칸, 대상 물체는 파란 테두리, 주황–빨강은 정답 affordance 점수입니다. (a) “손가락을 걸어 들고 가는 부위”는 머그 손잡이입니다. 그런데 수도꼭지도 잡을 수 있는 물체라(보라), 동작만 알아서는 물체를 고를 수 없습니다. (b) 같은 문장인데 머그가 없으니 기권해야 합니다. (c) 전자레인지는 학습에서 한 번도 나오지 않은 범주입니다.</figcaption>
+  </figure>
+  <div class="col">
+  <p>이 과제가 어려운 이유는 네 가지가 겹치기 때문입니다.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>어려움</th><th>내용</th><th>규모</th></tr></thead>
+    <tbody>
+      <tr><td><b>처음 보는 조합</b></td><td>시험의 (범주, 동작) 짝 15개는 학습에서 한 번도 나오지 않음</td><td class="num">새 범주 7 + 아는 범주 8</td></tr>
+      <tr><td><b>물체 이름 없는 문장</b></td><td>“무엇을 할지”를 상황 묘사로 추론해야 함</td><td class="num">처음 보는 짝 문장 300</td></tr>
+      <tr><td><b>경쟁 물체</b></td><td>같은 동작이 가능한 다른 물체가 함께 있음</td><td class="num">장면의 72%</td></tr>
+      <tr><td><b>기권</b></td><td>맞는 물체가 없는 장면에서는 비워야 함</td><td class="num">음성 20%</td></tr>
+    </tbody></table></div>
+  <p><b>평가.</b> 주 지표는 <b>장면 aIoU</b>입니다. 장면 전체 점을 기준으로 여러 문턱의 IoU를 평균하므로, 물체를 잘못 고르거나 잘못 기권하면 0점에 가깝습니다. 처음 보는 15짝의 <b>새 문장 238개(H238)</b>로 판정하고, 규칙은 결과를 보기 전에 고정했습니다: Δ &gt; max(2×기준 SD, 1.0), 세 시드 짝 모두 양수, 문장 군집 부트스트랩 95% 하한 &gt; 0.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 2 -->
+<section id="s2">
+  <div class="col">
+  <h2><span class="n">2</span>기존 방법: Affogato (Espresso-3D)</h2>
+  <p>Affogato는 3D 물체 15만 개에 열린 어휘 동작 설명 75만 개를 자동으로 붙인 대규모 데이터셋이고, Espresso-3D는 그 기준 모델입니다. 아래 그림은 1절의 머그 장면(처음 보는 짝 mug–grasp)을 실제로 Espresso-3D에 넣었을 때의 흐름입니다.</p>
+  </div>
+  <figure>
+    <div class="img"><img src="fig/F24_espresso_arch.png" alt="Espresso-3D 구조도. 입력 장면, PartField 점 특징, 문장 토큰, 디코더 네 층의 cross-attention, 점별 출력과 깨지는 지점 1, 2, 3"></div>
+    <figcaption><b>그림 2. Espresso-3D 구조와 실제 출력.</b> 렌더는 모두 실제 시험 장면과 실제 모델 출력입니다. 빨간 번호는 4절에서 분석할 깨지는 지점입니다.</figcaption>
+  </figure>
+  <div class="col">
+  <p><b>단계별로 보면</b> (그림 2의 왼쪽에서 오른쪽으로):</p>
+  <ol>
+    <li><b>입력</b>: 물체 점구름들(좌표만)과 의도 문장. 다물체 비교를 위해 물체마다 따로 PartField에 넣도록 옮겨 재구현했습니다(원래는 단일 물체용, Affogato-750K 사전학습 후 학습).</li>
+    <li><b>점 특징 (PartField, 고정)</b>: 점마다 448차원 특징. 그림의 색은 이 특징을 PCA로 3차원에 투영한 것으로, 이어폰의 귀덮개와 머리띠, 머그의 손잡이와 몸통이 서로 다른 색으로 갈립니다. 부위 정보가 특징 안에 이미 있다는 뜻입니다.</li>
+    <li><b>문장 특징 (Recap-CLIP, 고정)</b>: 문장의 토큰 77개를 벡터로 바꿉니다.</li>
+    <li><b>디코더 (학습)</b>: 층마다 점 특징이 self-attention으로 서로를 보고, <b>cross-attention으로 문장 토큰을 섞습니다</b>. 네 층 모두에 문장이 들어가므로 점 특징 h 자체가 문장에 따라 바뀝니다 <span class="tag t-bad">①</span>.
+      <div class="eq" style="white-space:pre">h⁽ℓ⁺¹⁾ = h⁽ℓ⁾ + CrossAttn(h⁽ℓ⁾, T(q)) + SelfAttn + FFN</div></li>
+    <li><b>출력</b>: 점마다 확률 σ(·)를 냅니다. 부위라는 단위 없이 점을 하나씩 매기므로, 이 장면에서는 머그 몸통이 칠해지고 손잡이는 놓칩니다(aIoU 2.4) <span class="tag t-bad">②</span>. 최대 확률이 0.5 미만이면 기권으로 보는데, 처음 보는 짝에서는 점수가 전반적으로 낮아져 맞는 물체가 있어도 기권합니다 <span class="tag t-bad">③</span>.</li>
+  </ol>
+  </div>
+</section>
+
+<!-- ============================================================ 3 -->
+<section id="s3">
+  <div class="col">
+  <h2><span class="n">3</span>Affogato는 처음 보는 조합에서 잘 안 된다</h2>
+  <p>같은 모델, 같은 장면 생성기로 <b>학습에서 본 짝</b>과 <b>처음 보는 짝</b>을 나눠 쟀습니다.</p>
+  </div>
+  <figure class="narrow">
+    <div class="img"><img src="fig/F20_affogato_failure.png" alt="Affogato 장면 aIoU가 학습한 짝 11.09에서 처음 보는 짝 1.65로 떨어지고, 맞는 물체가 있는데도 기권하는 비율이 25%에서 61%로 오르는 막대그래프"></div>
+    <figcaption><b>그림 3.</b> (a) 장면 aIoU가 11.09에서 1.65로, 약 6.7배 떨어집니다(3시드, 막대 = 표준편차). (b) 맞는 물체가 있는 장면에서 “없다”고 하는 <b>거짓 기권</b>이 25%에서 61%로 늘어납니다. 우리 이전 모델 v3.1도 같은 경향(36% → 72%)입니다.</figcaption>
+  </figure>
+  <div class="col">
+  <p>실제 장면에서 보면 실패가 어떤 모양인지 드러납니다. 아래 그림의 v3.1과 Affogato 열을 보세요.</p>
+  </div>
+  <figure>
+    <div class="img"><img src="fig/F14_qualitative_comparison.png" alt="다물체 장면 네 개에서 정답, v3.1, Affogato, 우리 모델의 예측 비교"></div>
+    <figcaption><b>그림 4. 실패 사례(시드 0).</b> (a) 쓰레기통-붓기: Affogato는 머그를 골라 틀리고, v3.1은 맞는 물체를 골랐지만 부위 점수가 약해 기권합니다. 쓰레기통-열기: 둘 다 맞는 물체를 고르고도 기권합니다. 머그-쥐기: 물체는 맞지만 손잡이 대신 몸통을 칠합니다. 우리 모델(오른쪽 열)은 세 장면 모두 맞는 부위를 찾습니다. (b) 셋 다 실패한 경우도 있습니다.</figcaption>
+  </figure>
+  <div class="col">
+  <div class="note bad"><b class="h">관찰</b>실패는 세 종류입니다. ① 엉뚱한 물체를 고름, ② 맞는 물체인데 기권함, ③ 맞는 물체인데 엉뚱한 부위를 칠함. 다음 절에서 각각이 얼마나 큰지, 왜 생기는지 분석합니다.</div>
+  </div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section id="s4">
+  <div class="col">
+  <h2><span class="n">4</span>왜 안 되는가: 실패 분석</h2>
+
+  <h3><span class="n">4.1</span>손실은 어디서 나오나: 오라클 사다리</h3>
+  <p>모델을 네 단계로 나누고 <b>한 단계만 정답으로 바꿔 넣었을 때</b> 성능이 얼마나 돌아오는지 쟀습니다. ① 물체 선택, ② 기권, ③ 문장 → 동작 읽기, ④ 부위 점수.</p>
+  </div>
+  <figure class="narrow">
+    <div class="img"><img src="fig/F21_oracle_ladder.png" alt="한 단계씩 정답으로 바꿨을 때의 장면 aIoU 막대그래프. 부위 후보를 최선으로 바꾸면 10.11로 가장 크게 오름"></div>
+    <figcaption><b>그림 5. 오라클 사다리(처음 보는 짝, 새 문장 238, 3시드).</b> 부위 쪽 상한(④)이 가장 크게 돌아오고, 물체 선택(①)과 기권(②)이 그다음입니다. 문장 → 동작 읽기(③)를 LLM으로 바꿔도 조금만 오릅니다.</figcaption>
+  </figure>
+  <div class="col">
+  <ul>
+    <li><b>문장을 동작으로 읽는 일 자체는 큰 병목이 아닙니다.</b> LLM은 처음 보는 짝 문장의 동작을 대부분 맞힙니다(오픈 Qwen3-8B few-shot도 79.1%, 6절). 그런데도 기존 구조에 LLM이 정리한 문장을 넣으면 1.53 → 1.90으로 조금만 오릅니다.</li>
+    <li>LLM 읽기 뒤에 남는 손실은 <b>부위 40–63%, 기권 22–31%, 물체 15–28%</b>입니다.</li>
+    <li>후보 단위 상한도 큽니다. 정답에 가장 잘 맞는 부위 후보 하나만 골라도 LASO 단일 물체에서 41.48로, 점별 모델(19.50)보다 훨씬 높습니다. 부위 정보는 특징 안에 이미 있다는 뜻입니다.</li>
+  </ul>
+
+  <h3><span class="n">4.2</span>문장이 디코더 중간에 섞이는 것이 문제인가: 개입 실험</h3>
+  <p>문장 읽기가 병목이 아닌데 왜 처음 보는 문장에서 무너질까요? 문장을 디코더 층마다 섞는 우리 이전 모델(v3.1, Affogato와 같은 결합 방식)에 <b>학습은 그대로 두고 시험 때만</b> 문장 경로를 바꿔 봤습니다.</p>
+  </div>
+  <figure class="narrow">
+    <div class="img"><img src="fig/F22_intervention.png" alt="cross-attention을 끄면 학습한 짝은 8.0 떨어지지만 처음 보는 짝은 2.1만 떨어지고, 학습 문장으로 바꾸면 학습한 짝만 3.2 오르는 막대그래프"></div>
+    <figcaption><b>그림 6. 개입 실험(정답 물체를 준 부위 aIoU의 변화, 3시드).</b> 문장 경로를 끄면 학습한 짝은 −8.0인데 처음 보는 짝은 −2.1입니다. 학습 문장으로 바꿔 넣으면 학습한 짝만 +3.2 오릅니다. 문장의 도움이 <b>본 적 있는 문장 모양</b>에 묶여 있습니다.</figcaption>
+  </figure>
+  <div class="col">
+  <p>디코더가 문장을 무시하는 것은 아닙니다. 같은 물체의 다른 동작 문장으로 바꾸면 예측이 그 동작의 부위로 옮겨 갑니다(그 동작 정답과의 aIoU 5.6 → 13.1). 디코더는 동작을 읽긴 하지만, 그 읽기가 학습 문장 모양과 (범주, 동작) 공출현에 기대고 있습니다. 머그-쥐기에서는 문장 경로를 끄는 편이 오히려 낫습니다(3.7 → 7.0).</p>
+  </div>
+  <figure>
+    <div class="img"><img src="fig/F16_fusion_comparison.png" alt="이른 결합과 늦은 결합의 비교 도식"></div>
+    <figcaption><b>그림 7. 원인의 구조적 위치.</b> (a) Affogato는 문장 토큰을 디코더 네 층 모두에 섞어, 부위 표현 h 자체가 문장 q의 함수가 됩니다. 처음 보는 문장 모양이 오면 부위 표현이 흔들립니다. (b)는 5–6절에서 설명할 우리 해결 방식입니다.</figcaption>
+  </figure>
+  <div class="col">
+  <h3><span class="n">4.3</span>왜 맞는 물체가 있는데 기권하나</h3>
+  <p>기권 토큰(∅)은 원래 “장면에 맞는 물체가 없음”을 배워야 합니다. 그런데 학습 데이터에서 양성 장면은 늘 <b>본 적 있는 (문장, 물체) 짝</b>입니다. 그래서 ∅는 “학습한 짝이 아님”을 배워 버립니다. 처음 보는 짝 양성은 그 기준으로 “아님”이라 기권으로 갑니다. 기권 구별력(AUROC)도 학습한 짝 0.86에서 처음 보는 짝 0.64로 떨어집니다.</p>
+
+  <h3><span class="n">4.4</span>분석 요약</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>실패</th><th>원인</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag t-bad">A</span> 엉뚱한 부위</td><td>문장을 중간 층마다 섞어, 부위 표현이 학습 문장 모양에 묶임</td><td>개입 실험(그림 6), 부위 정보는 특징에 이미 있음(선형 판별 AUC 0.804)</td></tr>
+      <tr><td><span class="tag t-bad">D</span> 거짓 기권</td><td>∅가 “장면에 없음” 대신 “학습한 짝 아님”을 배움</td><td>거짓 기권 25% → 61%, AUROC 0.86 → 0.64</td></tr>
+      <tr><td>엉뚱한 물체</td><td>경쟁 물체 72%. 어느 물체인지는 문장의 상황 묘사에만 있음</td><td>사다리 ①</td></tr>
+      <tr><td>남은 부위 손실</td><td>처음 보는 범주의 부위 모양 자체를 모름</td><td>사다리 ④ 40–63%</td></tr>
+    </tbody></table></div>
+  <p class="src">출처: 3–4절의 실패 분석(오라클 사다리, 개입 실험, 기권 분석)은 이 저장소에 넣지 않은 사전 분석 실행입니다. 기준선 평가 CSV는 analysis/eval_fix/eval/에 있습니다.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 5 -->
+<section id="s5">
+  <div class="col">
+  <h2><span class="n">5</span>해결 방안</h2>
+  <h3><span class="n">5.1</span>원인에서 설계로</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>원인 (4절)</th><th>설계 원칙</th><th>구현 위치 (6절)</th></tr></thead>
+    <tbody>
+      <tr><td>부위 표현이 문장 모양에 묶임 (A)</td><td><b>P1. 부위 표현은 문장 없이 만든다</b> (늦은 결합)</td><td>② 후보 트리, ③ 노드 인코더</td></tr>
+      <tr><td>처음 보는 문장을 동작으로 읽기</td><td><b>P2. 문장은 LLM이 고른 동작 라벨 하나로만 넣는다</b></td><td>④ LLM 라벨</td></tr>
+      <tr><td>(범주, 동작) 짝 암기</td><td><b>P3. 동작별 판별기를 모든 물체가 공유한다</b></td><td>⑤ 공유 판별기</td></tr>
+      <tr><td>후보 상한 41.48 vs 점별 19.50</td><td>점 대신 <b>계층 부위 후보</b>를 단위로 고른다</td><td>② 후보 트리, ⑥ noisy-OR</td></tr>
+      <tr><td>경쟁 물체 (물체 선택)</td><td>물체 선택·기권은 <b>원문 문장을 읽는다</b></td><td>⑥ Stage A</td></tr>
+    </tbody></table></div>
+
+  <h3><span class="n">5.2</span>왜 이 분해가 처음 보는 조합에 맞나</h3>
+  <p>위 원칙을 확률로 쓰면 다음 분해가 됩니다.</p>
+  <div class="eq">p(m | q, X)  ≈  Σ_a  p(a | q) · p(m | a, X)
+            └─ LLM이 담당 ─┘   └─ 문장 없는 부위 판별, 범주 공유 ─┘</div>
+  <p>동작 a를 알면 부위 쪽은 문장 q와 <b>조건부 독립</b>입니다. 일반화 부담이 둘로 나뉩니다. 처음 보는 문장을 동작으로 읽는 일은 LLM이 맡습니다(4.1, 6절 단계 ④). 처음 보는 물체에 판별기가 통하는지는 기하 문제로 남습니다. 문장 모양에 기대는 지름길은 구조적으로 막힙니다.</p>
+
+  </div>
+</section>
+
+<!-- ============================================================ 6 -->
+<section id="s6">
+  <div class="col">
+  <h2><span class="n">6</span>구조 해설: Ours v1</h2>
+  <p>모델은 세 갈래입니다. ① 부위 가지는 물체마다 따로 돌고 문장을 보지 않습니다. ② 라벨 가지는 문장이 부위 점수에 닿는 유일한 경로입니다. ③ 물체 선택·기권은 원문 문장을 읽습니다. 수치는 모두 코드(<code>src/hps.py</code>, <code>src/hps_aff.py</code>) 기준입니다.</p>
+  </div>
+  <figure>
+    <div class="img"><img src="fig/F25_ours_arch.png" alt="Ours v1 구조도. 같은 머그 장면에서 부위 가지, 라벨 가지, 물체 선택 가지와 실제 후보 점수, 물체 확률, 출력"></div>
+    <figcaption><b>그림 8. Ours v1 구조와 실제 계산(그림 2와 같은 장면).</b> ① 부위 가지는 물체마다 문장 없이 Ward 후보(이 머그는 198개)와 g<sub>i</sub>를 만듭니다. ② LLM이 문장을 “grasp” 하나로 바꾸고, 그 판별기로 후보 점수를 매깁니다: 손잡이 0.167, 몸통 0.002, 물체 전체 0.002. ③ Stage A가 원문 문장으로 머그를 고릅니다(π = 0.975, ∅ = 0.003). 결과는 손잡이(aIoU 14.7). 초록 번호는 그림 2의 빨간 번호에 대응하는 변경입니다.</figcaption>
+  </figure>
+  <div class="col">
+
+  <h3><span class="tag t-geo">단계 ①</span> PartField 점 특징 <span class="tag t-frz">고정</span></h3>
+  <p>물체 하나의 점 2,048개를 PartField 인코더에 넣어 <b>점마다 448차원 특징</b>을 얻습니다. 장면 전체가 아니라 <b>물체마다 따로</b> 넣습니다. 장면째 넣으면 다른 물체가 특징을 오염시켜 예측의 69%가 다른 물체로 샜기 때문입니다. 좌표만 넣고, PartField 데모와 같게 바운딩 박스 중심을 원점, 가장 긴 변을 1.8로 정규화합니다. 한 번 계산해 캐시합니다.</p>
+
+  <h3><span class="tag t-geo">단계 ②</span> 계층 부위 후보 <span class="tag t-frz">학습 없음</span></h3>
+  <p>L2 정규화한 점 특징에 <b>Ward 계층 군집</b>을 적용해 이진 트리를 만들고, <b>점 16개 이상인 노드를 전부 후보</b>로 씁니다. 순위로 자르지 않고, 물체당 약 200개입니다.</p>
+  </div>
+  <figure>
+    <div class="img"><img src="fig/F15_part_hierarchy.png" alt="칼이 Ward 트리를 따라 둘씩 쪼개지는 위 4단계. 각 칸은 후보 하나를 초록으로 칠한 것"></div>
+    <figcaption><b>그림 9. 칼의 Ward 덴드로그램(위 4단계, 후보 209개 중 15개).</b> 세로축은 실제 Ward 병합 거리 Δ(로그 축)이고, 각 노드의 렌더는 그 후보의 점만 주황으로 칠한 것입니다. 점선은 트리를 2·4·8개로 자르는 높이입니다. 손잡이 후보(482점, 빨간 테두리)가 정답 grasp와 IoU 0.93으로 가장 잘 맞습니다. 자식은 항상 부모 안에 있어 후보끼리는 떨어져 있거나 포함 관계입니다(부분 겹침 없음).</figcaption>
+  </figure>
+  <div class="col">
+  <p class="muted">PartField 원 논문은 메시 연결성을 제약으로 걸고 군집합니다. 점구름에는 연결성이 없어 특징만으로 Ward를 돌리므로, 공간적으로 끊긴 노드가 생길 수 있습니다(비율 미측정).</p>
+
+  <h3><span class="tag t-geo">단계 ③</span> 노드 인코더 → g<sub>i</sub> <span class="tag t-ok">학습</span></h3>
+  <p>후보마다 256차원 토큰을 만들고, <b>같은 물체의 후보끼리만</b> 보는 self-attention + FFN 층을 4번 통과시킵니다(8 헤드). 문장은 들어가지 않습니다.</p>
+  <div class="eq">token_i = MLP(후보 점들의 PartField 평균; 448→256)
+        + FourierPE(후보 중심의 물체 좌표)
+        + Linear([log(후보 점 수 / 물체 점 수), 깊이 / 20])
+g_i    = [SelfAttn + FFN]×4 (token_i ; 같은 물체의 후보들)   ∈ ℝ²⁵⁶</div>
+  <p>self-attention 덕분에 g<sub>i</sub>에는 그 덩어리의 모양에 더해 물체 안 다른 덩어리와의 관계가 담깁니다. 같은 원통이라도 칼 손잡이인지 병 몸통인지가 주변을 보고 갈립니다.</p>
+
+  <h3><span class="tag t-txt">단계 ④</span> 문장 → 동작 라벨 <span class="tag t-frz">LLM 고정</span></h3>
+  <p>Qwen3-8B(4비트)에 <b>학습 문장 중 비슷한 16개</b>(같은 짝은 2개까지)를 예시로 보여 주고, 18개 동작 중 하나만 고르게 합니다. 시험 문장은 예시로 쓰지 않습니다.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>라벨 읽기</th><th>처음 보는 짝 새 문장 238 정확도</th><th>쓰임</th></tr></thead>
+    <tbody>
+      <tr class="ours"><td>Qwen3-8B few-shot</td><td class="num">79.1%</td><td>주 결과 (재현 가능)</td></tr>
+    </tbody></table></div>
+  <p>학습 때는 라벨 대신 Recap-CLIP 문장 임베딩 → MLP로 만든 분포 p(a|q)를 쓰고, 정답 동작과의 교차엔트로피(L_aff)로 가르칩니다. 시험 때 이 분포를 LLM 라벨의 원-핫으로 바꿔 넣습니다.</p>
+
+  <h3><span class="tag t-geo">단계 ⑤</span> 공유 판별기로 후보 점수 <span class="tag t-ok">학습</span></h3>
+  <p>18개 동작마다 판별기 (w<sub>a</sub>, b<sub>a</sub>)가 하나씩 있고, 모든 범주가 같이 씁니다. w<sub>grasp</sub>는 가방·머그·칼 손잡이 정답으로 함께 다듬어져 “쥐는 부분다움”이라는 하나의 기준이 됩니다.</p>
+  <div class="eq">z_{i,a} = w_aᵀ · LN(g_i) + b_a                 a = 1 … 18
+s_i     = Σ_a y_a · σ(z_{i,a})        시험: y = one-hot(â)  →  s_i = σ(z_{i,â})</div>
+  <p>라벨로 판별기를 “고르는” 것은 학습된 장치가 아니라 인덱싱입니다. 문장이 부위 점수에 영향을 주는 길은 이 y 하나뿐입니다.</p>
+
+  <h3><span class="tag t-sel">단계 ⑥</span> 점 지도, 물체 선택, 기권 <span class="tag t-ok">학습</span></h3>
+  <p>점 하나는 여러 후보(포함 관계)에 속합니다. 그래서 속한 후보 중 하나라도 맞으면 맞다고 보는 <b>noisy-OR</b>로 점 확률을 내고, 그 점이 속한 물체가 대상일 확률 π를 곱합니다.</p>
+  <div class="eq">ŷ(x) = π_{k(x)} · [ 1 − ∏_{i ∋ x} (1 − s_i) ]
+π    = softmax( ∅, 물체 1 … K )              기권:  max_x ŷ(x) &lt; 0.5</div>
+  <p>π는 v3.1의 물체 선택 단계(Stage A)가 냅니다. 토큰 [∅] + 물체 토큰(물체 PartField 평균) + 후보 토큰이 4층에서 <b>원문 문장</b>에 cross-attention합니다. 경쟁 물체를 가르려면 문장의 상황 묘사가 필요하기 때문입니다.</p>
+  </div>
+
+  <div class="col"><h3><span class="n">6.1</span>실제 모델로 따라가기</h3>
+  <p>학습된 v1(<code>F_unseen_s0</code>)에 칼 하나를 넣고, <b>후보와 g<sub>i</sub>는 그대로 둔 채 라벨만</b> grasp와 cut으로 바꿨습니다.</p></div>
+  <figure>
+    <div class="img"><img src="fig/F18_walkthrough_knife.png" alt="같은 칼 후보 209개에서 라벨 grasp는 손잡이 쪽, 라벨 cut은 칼날 끝 쪽 후보를 고르는 결과"></div>
+    <figcaption><b>그림 10.</b> 같은 후보, 같은 g<sub>i</sub>에서 라벨이 grasp이면 손잡이 쪽 후보(최종 지도와 정답의 IoU@0.5 = 0.55), cut이면 칼날 끝 쪽 후보가 위로 옵니다. 상위 후보는 17–25점짜리 작은 조각이고, 최종 지도는 이 조각들을 noisy-OR로 합친 결과입니다.</figcaption>
+  </figure>
+  <div class="col">
+  <p>부위 표현은 하나인데 판별기만 바꿔 서로 다른 부위를 찾습니다(P1, P3). 모델은 정답과 거의 같은 큰 후보(482점) 하나보다 작은 후보 여러 개에 점수를 나눠 줍니다. 학습 표적이 “정답 비율이 문턱 이상인 노드 전부”이기 때문으로 보입니다(6.2).</p>
+
+  <h3><span class="n">6.2</span>학습</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>손실</th><th>맞추는 것</th><th>표적</th></tr></thead>
+    <tbody>
+      <tr><td>L_obj</td><td>물체 선택 π</td><td>대상 물체 번호, 음성이면 ∅ (교차엔트로피)</td></tr>
+      <tr><td>L_node</td><td>후보 점수 s<sub>i</sub> (대상 물체 후보만)</td><td>1[후보 안 정답 비율 ≥ τ*], τ*는 표본마다 0.2–0.8 격자에서 합집합 IoU 최대 (BCE)</td></tr>
+      <tr><td>L_map</td><td>최종 점 지도 ŷ</td><td>정답 점 마스크 (BCE + dice)</td></tr>
+      <tr><td>L_aff</td><td>p(a|q)</td><td>정답 동작 (교차엔트로피)</td></tr>
+    </tbody></table></div>
+  <div class="eq">L = L_obj + L_node + L_map + L_aff
+고정: PartField, Ward 트리, Recap-CLIP, LLM     학습: 노드 인코더, 판별기 18개, p(a|q) 헤드, Stage A (d = 256, 각 4층)
+LASO-Multi 의도판, unseen 설정(처음 보는 15짝 제외), 8,000 step, 배치 32, AdamW lr 2×10⁻⁴, wd 10⁻², 시드 3개</div>
+  </div>
+</section>
+
+<!-- ============================================================ 7 -->
+<section id="s7">
+  <div class="col">
+  <h2><span class="n">7</span>결과</h2>
+  <h3><span class="n">7.1</span>다물체 + 의도 문장 (주 결과)</h3>
+  </div>
+  <figure class="narrow">
+    <div class="img"><img src="fig/F23_main_result.png" alt="처음 보는 짝 장면 aIoU 막대그래프. Affogato 1.65, v3.1 1.61, 우리 모델(Qwen3-8B few-shot 라벨) 2.75"></div>
+    <figcaption><b>그림 11.</b> 처음 보는 15짝, 새 문장 238개, 3시드(점). 우리 모델(Qwen3-8B few-shot 라벨)이 Affogato와 v3.1을 모두 정식 판정 기준으로 넘습니다.</figcaption>
+  </figure>
+  <div class="col">
+  <div class="tbl"><table>
+    <thead><tr><th>모델</th><th>장면 aIoU (s0 / s1 / s2)</th><th>vs v3.1</th><th>vs Affogato</th><th>기권 정확도</th></tr></thead>
+    <tbody>
+      <tr class="ours"><td><b>Ours v1 (Qwen3-8B few-shot 라벨)</b></td><td class="num">2.75 (2.69 / 2.59 / 2.97)</td><td class="num"><b>+1.14</b> [0.83, 1.43]</td><td class="num"><b>+1.10</b> [0.70, 1.46]</td><td class="num">81.4%</td></tr>
+      <tr><td>v3.1 (이전 우리 모델)</td><td class="num">1.61 (1.87 / 1.22 / 1.74)</td><td></td><td></td><td class="num">85.2%</td></tr>
+      <tr><td>Affogato / Espresso-3D</td><td class="num">1.65 (1.97 / 1.51 / 1.48)</td><td></td><td></td><td class="num">75.2%</td></tr>
+    </tbody></table></div>
+  <p>[ ]는 문장 군집 부트스트랩 95% 구간입니다. 정답 물체를 준 부위 aIoU도 v3.1 대비 +2.80으로 이득이고, 학습한 짝의 장면 aIoU도 v3.1 대비 +3.19 올라 처음 보는 짝을 위해 학습한 짝을 희생하지 않았습니다. 정성 비교는 그림 4의 오른쪽 열입니다.</p>
+
+  <h3><span class="n">7.2</span>LASO 단일 물체 (공식 설정, 보조 결과)</h3>
+  <p>v1 구조를 LASO 공식 단일 물체 설정으로 새로 학습해, 공식 지표(IoU = aIoU)로 쟀습니다. 현재 시드 1개입니다.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>모델</th><th>Affogato-750K 사전학습</th><th>seen</th><th>unseen</th></tr></thead>
+    <tbody>
+      <tr class="ours"><td><b>Ours v1 (Qwen3-8B few-shot 라벨)</b></td><td>없음</td><td class="num">20.15</td><td class="num">18.47</td></tr>
+      <tr><td>Espresso-3D (논문값)</td><td>없음</td><td class="num">20.4</td><td class="num">18.7</td></tr>
+      <tr><td>Espresso-3D (논문값)</td><td>있음</td><td class="num">21.9</td><td class="num">20.8</td></tr>
+      <tr><td>PointRefer (논문값)</td><td>없음</td><td class="num">20.8</td><td class="num">14.6</td></tr>
+      <tr><td>GLANCE (논문값)</td><td>—</td><td class="num">23.3</td><td class="num">18.7</td></tr>
+      <tr><td>BridgeAfford (논문값, 2D 다시점 증거 사용)</td><td>—</td><td class="num">23.7</td><td class="num">21.8</td></tr>
+    </tbody></table></div>
+  <p>단일 물체에서는 질문에 동작 단어가 이미 들어 있고 물체 선택·기권도 없어서, 우리가 고친 문제가 거의 나타나지 않습니다. 사전학습 없는 Espresso-3D와 같은 수준이 나오는 것이 자연스럽고, 이 표는 “다물체용 구조가 단일 물체에서 손해 보지 않는다”는 근거입니다. 상위 방법과의 차이는 처음 보는 짝의 부위 지도에서 나옵니다.</p>
+  <p class="src">출처: analysis/ours/v1/RESULT.md §2 · analysis/ours/v1/single/FAIR_PLAN.md §6 · Affogato arXiv 2506.12009 v2 Table 2</p>
+  </div>
+</section>
+
+<!-- ============================================================ 8 -->
+<section id="s8" class="col">
+  <h2><span class="n">8</span>한계와 다음 단계</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>한계</th><th>현재</th><th>다음 단계 (일반 방향)</th></tr></thead>
+    <tbody>
+      <tr><td>부위 판별이 여전히 병목</td><td>사다리에서 남은 손실의 40–63%가 부위. 단일 물체 처음 보는 짝에서 상위 방법과 약 4점 차이</td><td>부위 표현을 더 큰 3D 부위 데이터로 학습해 처음 보는 범주의 부위 모양을 보강</td></tr>
+      <tr><td>동작 어휘가 LASO 18개로 닫힘</td><td>18종 밖의 동작은 표현하지 못함</td><td>열린 어휘 동작 표현으로 판별기를 만드는 방식</td></tr>
+      <tr><td>거짓 기권이 남음</td><td>물체 선택·기권(Stage A)은 바꾸지 않아 기권 정확도 81.4%로 v3.1(85.2%)보다 낮음</td><td>기권 판단을 학습한 짝 여부와 떼어 놓는 방법</td></tr>
+      <tr><td>물체 분할이 주어진다고 가정</td><td>맞닿은 물체는 시험 안 함 (CompassAD와 같은 가정)</td><td>쌓인·맞닿은 장면 시험, 앞단 분할기와 결합</td></tr>
+      <tr><td>Affogato 재구현이 논문값보다 약함</td><td>단일 물체에서 2.4–3.2점 낮음</td><td>공식 설정에 더 가깝게 재구현해 다물체 비교 재확인</td></tr>
+      <tr><td>단일 물체 공정 비교 시드 1개</td><td>판정하지 않음</td><td>시드 추가</td></tr>
+    </tbody></table></div>
+  <p class="muted">그림은 모두 코드로 생성했습니다: report/make_fig_task.py, make_fig_charts.py, make_fig_fusion.py, make_fig_arch.py, make_fig_ward.py, make_fig_walkthrough.py, make_fig_v5.py, make_figs_b3.py.</p>
+</section>
+</div>

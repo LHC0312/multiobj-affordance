@@ -1,0 +1,15 @@
+{
+ "open": {
+  "sent_acc": 89.7,
+  "query_weighted": 95.0,
+  "heldout_sent_acc": 80.0,
+  "wrong": [
+   "bag|lift→grasp (n=5)",
+   "bottle|contain→pour (n=26)",
+   "mug|wrap_grasp→pour (n=12)",
+   "scissors|stab→cut (n=4)",
+   "trashcan|pour→contain (n=19)",
+   "vase|contain→pour (n=54)"
+  ]
+ }
+}
