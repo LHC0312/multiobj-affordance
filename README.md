@@ -12,9 +12,11 @@
 - **부위 = 문장 없는 노드 부호기(node encoder) × 범주 공유 affordance별 판별기(discriminator)**: 후보는 물체별 PartField 특징의 Ward 계층 군집(hierarchical clustering) 나무 노드다. s_i = σ(w_a·LN(g_i) + b_a)이고, g_i는 같은 물체 노드끼리 self-attention하는 4층 부호기 출력이다(`src/hps_aff.py`).
 - **물체 선택·기권(Stage A)은 문장을 읽는다**: v3.1(HPS3) 디코더(문장 토큰 cross-attention → 장면 노드 self-attention → FFN)와 DETR식 ∅ 토큰을 그대로 쓴다. 점 지도는 물체 확률 π × 노드 점수의 noisy-OR이다.
 
-구조도(F25)와 해설 페이지: [`report/index.html`](report/index.html) (로컬에서 브라우저로 열기)
+구조 비교 그림(F13v2)과 해설 페이지: [`report/index.html`](report/index.html) (로컬에서 브라우저로 열기)
 
-![Ours v1 구조 (F25)](report/fig/F25_ours_arch.png)
+![Affogato(Espresso-3D)와 Ours v1 비교 (F13v2)](report/fig/F13v2_method_vs_affogato.png)
+
+빨간 번호는 Affogato가 깨지는 곳, 초록 번호는 우리가 바꾼 곳이다. 물체 선택·기권(②③)은 v3.1의 Stage A를 그대로 쓰는 임시 모듈이라 **거짓 기권은 고치지 못했다**(처음 보는 짝 양성 장면의 거짓 기권: Affogato 61% → Ours 70%).
 
 ### 주요 결과 1 — LASO-Multi 의도판 v2, unseen 설정, 처음 보는 15조합의 새 문장 238(H238), 장면 aIoU(%, 조합 macro)
 출처: [`analysis/ours/v1/RESULT.md`](analysis/ours/v1/RESULT.md) §2, [`analysis/ours/v1/out/judge_v1_openfs.json`](analysis/ours/v1/out/judge_v1_openfs.json). 판정 규칙: 이득 = Δ > max(2×기준 시드 SD, 1.0) ∧ 시드 짝 3개 모두 양수 ∧ 문장 군집 부트스트랩(cluster bootstrap) 95% 하한 > 0.
@@ -26,7 +28,7 @@
 | O = Affogato (Espresso-3D 점별 재구현, 기준선) | 1.97 / 1.51 / 1.48 | — | — |
 
 - 강제 aIoU(정답 물체 강제, H238) vs B: +2.80 [2.25, 3.36] 이득. 학습 조합 장면 aIoU: vs B +3.19, vs O +2.64 이득.
-- N-acc(기권 정확도, H238 음성 장면): Ours 81.4, B 85.2, O 75.2.
+- N-acc(기권 정확도, H238 음성 장면): Ours 81.4, B 85.2, O 75.2. 반대로 처음 보는 짝 양성 장면에서 "없다"고 하는 거짓 기권은 Ours 70%로 Affogato 61%보다 많다(이득은 부위 쪽에서 나옴).
 - 절대값이 낮은 이유: 처음 보는 조합 + 같은 affordance 경쟁 물체 + 음성 장면이 섞인 어려운 설정이다. 같은 unseen 모델의 학습 조합(seen pairs) 장면 aIoU는 13.86 / 13.54 / 13.79다.
 
 ### 주요 결과 2 — LASO 공식 단일 물체(single-object) 프로토콜, test 2,416 질의(Question0), 시드 1개
@@ -42,6 +44,9 @@
 | BridgeAfford | 23.7 | 21.8 | 논문 보고값 |
 
 - 시드 1개뿐이라 판정하지 않는다(s1·s2는 `colab/jobs_laso1.txt`에 남아 있음).
+
+### 참고 — 맞닿은·쌓인 물체 장면 (정답 물체 분할 없이, 시드 1개, 판정 안 함)
+물체를 붙여 쌓은 장면 500개에서 정답 분할 대신 장면 전체 PartField 특징의 Ward 나무로 장면을 쪼개면(K는 장면 최대 점 확률로 고름, 정답 사용 없음) 장면 aIoU가 Ours 8.74 → 6.62, Affogato 7.13 → 6.23이다. 이 실행의 코드·결과는 이 저장소에 없다(작업 기록 `stacked/RESULT_ward.md`).
 
 ## 구조
 
@@ -206,8 +211,8 @@ AFF_ORACLE=llm AFF_LLM_MAP=$PWD/analysis/ours/v1/single/map_open.json DEV=cuda \
 - **절대 성능이 낮다**: H238 장면 aIoU는 3점 안팎이다. 이득은 기준선 대비 상대 비교다.
 - **부위 판별이 병목**: 처음 보는 조합의 부위 지도가 가장 큰 손실원이다. LASO 단일 물체 unseen의 보류 15조합 IoU는 12.56이다.
 - **동작 어휘가 LASO 18종으로 닫혀 있다**: 18종 밖의 affordance는 표현하지 못한다.
-- **거짓 기권이 남는다**: v1은 기권 경로(Stage A)를 바꾸지 않아 N-acc가 B보다 낮다(H238: 81.4 vs 85.2).
-- **물체 분할이 주어진다고 가정**한다(CompassAD와 같은 가정). 맞닿은 물체 장면은 시험하지 않았다.
+- **거짓 기권이 남는다(고치지 못함)**: v1은 기권 경로(Stage A)를 바꾸지 않았다. 처음 보는 짝 양성 장면의 거짓 기권은 70%로 Affogato(61%)보다 많고, N-acc도 B보다 낮다(H238: 81.4 vs 85.2).
+- **물체 분할이 주어진다고 가정**한다(CompassAD와 같은 가정). 맞닿은·쌓인 장면에서 분할 없이 Ward로 쪼개면 장면 aIoU가 8.74 → 6.62로 내려간다(위 참고, 시드 1개).
 - **Affogato(O) 재구현은 논문값보다 약하다**(단일 물체에서 2.4–3.2점 낮음).
 - **단일 물체 LASO 공정 비교는 시드 1개**라 판정하지 않았다. 다물체 v1은 unseen 설정만 평가했다.
 - **라벨 리더의 예시 출처**: 의도 문장(학습·시험)은 LLM으로 생성·검수했고, few-shot 예시는 그 학습 문장이다(시험 문장은 예시로 쓰지 않음).
